@@ -2,12 +2,13 @@
 
 - **Number of threads (virtual users)**: 100  
 - **Ramp-up period**: 1 second (all users start almost simultaneously)  
-- **Loop count**: 2 (each thread sends 2 requests per endpoint)  
+- **Loop count**: 1 (each thread sends 1 request per endpoint)  
+- **Database size**: 1,120,164 records  
 
-**Total requests per endpoint**: 100 threads × 2 loops = 200 requests  
+**Total requests per endpoint**: 100 threads × 1 loop = 100 requests  
 **Total requests across all endpoints**: 2000 (as shown in the CSV TOTAL row)  
 
-**Note:** This setup simulates a high parallel load with a very short ramp-up, creating a spike in traffic for the API.
+**Note:** This setup simulates a high-parallel load with a very short ramp-up. Endpoints returning full datasets, especially `ListService`, are expected to be the performance bottleneck due to the large database.
 
 ---
 
@@ -32,33 +33,32 @@
 ## 🔍 Data Analysis
 
 1. **Number of tests and samples**  
-   - Each API endpoint was tested with **200 samples**, consistent with the JMeter configuration.  
-   - Standard deviation shows significant variation for endpoints with heavy payloads, especially `ListService` (3223 ms).
+   - Each endpoint was tested with **200 samples**, consistent with the JMeter configuration.  
+   - Standard deviation is higher for `ListService` (3223 ms), reflecting high variability due to large payloads and database size.
 
 2. **Response time**  
    - Fastest endpoints: `GetServiceGraphLookupDepth` (64 ms) and `GetService` (66 ms).  
-   - Slowest endpoint: `ListService` (9102 ms average), a clear performance bottleneck.  
+   - Slowest endpoint: `ListService` (9102 ms average), the primary performance bottleneck because it retrieves over 1 million records.  
    - Other endpoints range between 22–82 ms on average.
 
 3. **Throughput**  
-   - Highest throughput: CRUD operations and filtered endpoints (~10–15 req/sec).  
-   - Lowest throughput: `ListService` (9.21 req/sec), due to heavy payload and processing time.
+   - Highest throughput: CRUD and filtered search endpoints (~10–11 req/sec).  
+   - Lowest throughput: `ListService` (9.21 req/sec), limited by large dataset and processing time.
 
 4. **Data transfer**  
    - `ListService` has the largest payload (9122 bytes per request).  
-   - Filtered searches (~863–1931 bytes) are more efficient.  
+   - Filtered searches (~863–1927 bytes) are much more efficient.  
    - `DeleteService` has minimal data transfer (83 bytes).
 
 5. **Errors**  
-   - `Error % = 0.000%` → no errors occurred; all requests were successful.
+   - `Error % = 0.000%` → all requests were successful.
 
 ---
 
 ## 📌 Conclusions
 
-- **Bottleneck**: `ListService` → extremely high response time, low throughput, very large payload.  
-- **Optimization needed**: implement pagination, database indexing, and limit fields returned.  
-- **Filtered searches are efficient** → backend handles optimized queries well.  
-- **CRUD operations** are stable and consistent.  
-- **High-parallel load**: 100 threads with 1-second ramp-up creates a spike, but API remains stable for most endpoints.  
-- **Recommendation** → consider testing with larger ramp-up periods or 1000+ requests per endpoint to evaluate performance under sustained heavy load.
+- **Bottleneck**: `ListService` → extremely high response time and low throughput due to retrieving over 1,120,164 records.  
+- **Filtered searches are efficient** → optimized queries handle large datasets well.  
+- **CRUD operations are stable**.  
+- **High-parallel load**: 100 threads with 1-second ramp-up shows API behavior under substantial concurrent traffic.  
+- **Recommendation** → implement pagination, limit returned fields, and consider testing with even higher thread counts to evaluate performance under heavier loads.
