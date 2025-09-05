@@ -1,9 +1,3 @@
-# API Performance Report
-
-This report presents the results of JMeter testing for the service API based on the provided CSV file.
-
----
-
 ## 📊 Data Overview
 
 | Label                                               | # Samples | Average (ms) | Min (ms) | Max (ms) | Std. Dev. | Error % | Throughput (req/sec) | Received KB/sec | Sent KB/sec | Avg. Bytes |
