@@ -1,4 +1,5 @@
 Welcome to the tmf-service wiki!
+Modular Monolith
 
 ## TMF638 API Performance Report:
 #### 📊[TMF638 API Performance Report (1 virtual users)](https://github.com/MxelA/tmf-service/wiki/TMF638-API-Performance-Report-(1-virtual-user))
