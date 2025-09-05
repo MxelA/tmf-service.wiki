@@ -1,5 +1,5 @@
 
-## 📊 Table Overview
+## 📊 Data Overview
 
 | Label                                               |   # Samples |   Average |   Min |   Max |   Std. Dev. | Error %   |   Throughput |   Received KB/sec |   Sent KB/sec |   Avg. Bytes |
 |:----------------------------------------------------|------------:|----------:|------:|------:|------------:|:----------|-------------:|------------------:|--------------:|-------------:|
