@@ -37,7 +37,7 @@ A package should contain these 6 files that represent each functionality.
 - `router.go` is place to define and serve the routes for module.
 - Main file to construct the package and initiate the functionality from each files, starting from `repository`, `service`, `handler` then `router`.
 
-Communication
+### Communication
 Now talk about the elephant in the room, communication. Even though module are independent, there are some cases where it need to talk to other module (e.g notify placed order) and its hard to deal without calling other module’s method directly since the code is lived under same roof. Those action result in changing the pattern of the module from loosely to tightly coupled, this of course breaking the rules of modularity. To prevent those action we could implement the [Event Driven](https://github.com/mehdihadeli/awesome-software-architecture/blob/8df633cf864ee3df6d4b73dab69b840d58276d89/docs/event-driven-architecture.md) concept using Publish/Subscribe model which communicate in Asynchronous way, which keep our module loosely couple and independent.
 
 ### Internal
