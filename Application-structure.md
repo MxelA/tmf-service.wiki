@@ -18,7 +18,7 @@ Based on structure above, there’s couple of directories live at `internal`. St
 ### Package
 Package that lives at `pkg` directory enforce to only contain business logic and data access layer by default. These to make sure all package have same responsibility and prevent irregularity.
 
-``
+```
 pkg
 └── mymod
   ├── handler.go
@@ -27,7 +27,7 @@ pkg
     ├── router.go
     ├── service.go
     └── mymod.go
-``
+```
 
 A package should contain these 6 files that represent each functionality.
 - `model.go` contains database model, those model should be private and couldn’t be access by other package.
